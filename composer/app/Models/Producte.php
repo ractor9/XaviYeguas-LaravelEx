@@ -15,4 +15,6 @@ class Producte extends Model
         return ['plataforma' =>
             Plataforma::class];
     }
+    public function categoria(): BelongsTo
+    { return $this->belongsTo(Categoria::class); }
 }
