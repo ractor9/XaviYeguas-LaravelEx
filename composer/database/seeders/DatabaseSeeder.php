@@ -21,7 +21,7 @@ class DatabaseSeeder extends Seeder
         User::factory()->create([
             'name' => 'xavi',
             'email' => 'xavi@example.com',
-            'password' => 'xavi281205'
+            'password' => bcrypt('xavi281205')
         ]);
         $this->call([CategoriaSeeder::class, ProducteSeeder::class,]);
     }

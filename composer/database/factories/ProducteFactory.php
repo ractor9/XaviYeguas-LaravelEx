@@ -20,12 +20,12 @@ class ProducteFactory extends Factory
     public function definition(): array
     {
         $plataformes = [
-            Plataforma::NES         => 'NES',
-            Plataforma::SNES        => 'SNES',
-            Plataforma::MEGADRIVE   => 'MD',
-            Plataforma::GAMEBOY     => 'GB',
-            Plataforma::N64         => 'N64',
-            Plataforma::PLAYSTATION => 'PS1',
+            Plataforma::NES->value              => 'NES',
+            Plataforma::SNES->value             => 'SNES',
+            Plataforma::MEGADRIVE->value        => 'MD',
+            Plataforma::GAMEBOY->value          => 'GB',
+            Plataforma::N64->value              => 'N64',
+            Plataforma::PLAYSTATION->value      => 'PS1',
         ];
 
         $prefix = fake()->randomElement(array_keys($plataformes));
@@ -33,8 +33,8 @@ class ProducteFactory extends Factory
         return [
             'sku' => strtoupper(fake()->unique()->bothify('SKU-####-???')),
             'nom' => fake()->words(3, true),
-            'plataforma' => fake()->randomElement([Plataforma::cases()]),
-            'preu' => fake()->randomFloat(2, 9.99, 199.99),
+            'plataforma' => fake()->randomElement(Plataforma::cases()),
+            'preu_venda' => fake()->randomFloat(2, 9.99, 199.99),
             'categoria_id' => Categoria::inRandomOrder()->first()->id,
         ];
     }

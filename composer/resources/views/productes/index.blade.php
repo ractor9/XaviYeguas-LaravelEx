@@ -14,7 +14,9 @@
             | <a href="{{ route('productes.perPlataforma', $p) }}">{{ $p->value }}</a>
         @endforeach
     </p>
-
+    <div>
+        <a class="btn btn-primary" href="{{ route('productes.create') }}">Nou producte</a>
+    </div>
     @isset($plataforma)
         <h2>Plataforma: {{ $plataforma->value }}</h2>
     @endisset
